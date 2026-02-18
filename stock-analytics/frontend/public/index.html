@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1a1a2e" />
+    <meta name="description" content="Stock Analytics Dashboard - Real-time stock price analysis and trends" />
+    <title>Stock Analytics Dashboard</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+        background-color: #0f0f23;
+        color: #e0e0e0;
+      }
+      
+      /* Live indicator pulse animation */
+      @keyframes pulse {
+        0%, 100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.5;
+          transform: scale(1.2);
+        }
+      }
+      
+      /* Price flash animations */
+      @keyframes flashGreen {
+        0% { background-color: rgba(0, 255, 136, 0.3); }
+        100% { background-color: transparent; }
+      }
+      
+      @keyframes flashRed {
+        0% { background-color: rgba(255, 68, 68, 0.3); }
+        100% { background-color: transparent; }
+      }
+      
+      /* Scrollbar styling */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #16213e;
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #0f3460;
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #00d9ff;
+      }
+    </style>
+  </head>
+  <body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"></div>
+  </body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>StockLens API Test</title>
+</head>
+<body>
+    <h1>StockLens API Connection Test</h1>
+    <button onclick="testAPI()">Test API</button>
+    <pre id="result"></pre>
+
+    <script>
+        async function testAPI() {
+            const resultEl = document.getElementById('result');
+            resultEl.textContent = 'Testing...';
+            
+            try {
+                // Test 1: Health Check
+                const health = await fetch('http://localhost:5000/api/health');
+                const healthData = await health.json();
+                resultEl.textContent = 'Health Check:\n' + JSON.stringify(healthData, null, 2) + '\n\n';
+                
+                // Test 2: Get Stocks
+                const stocks = await fetch('http://localhost:5000/api/stocks');
+                const stocksData = await stocks.json();
+                resultEl.textContent += 'Stocks Count: ' + stocksData.count + '\n';
+                resultEl.textContent += 'First 3 stocks:\n' + JSON.stringify(stocksData.data.slice(0, 3), null, 2) + '\n\n';
+                
+                // Test 3: Get Latest Prices
+                const prices = await fetch('http://localhost:5000/api/stocks/prices/latest');
+                const pricesData = await prices.json();
+                resultEl.textContent += 'Prices Count: ' + pricesData.count + '\n';
+                resultEl.textContent += 'First 3 prices:\n' + JSON.stringify(pricesData.data.slice(0, 3), null, 2);
+            } catch (error) {
+                resultEl.textContent = 'ERROR: ' + error.message;
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,342 @@
+/* StockLens PRO - Responsive Styles */
+
+/* Base responsive adjustments */
+@media (max-width: 1400px) {
+  .dashboard-grid {
+    grid-template-columns: 280px 1fr 280px !important;
+  }
+}
+
+@media (max-width: 1200px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr 1fr !important;
+    grid-template-rows: auto auto;
+  }
+  
+  .left-column {
+    order: 2;
+  }
+  
+  .middle-column {
+    order: 1;
+    grid-column: 1 / -1;
+  }
+  
+  .right-column {
+    order: 3;
+  }
+}
+
+@media (max-width: 992px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr !important;
+  }
+  
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch !important;
+  }
+  
+  .toolbar-left,
+  .toolbar-stats {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  
+  .header-content {
+    flex-direction: column;
+    gap: 16px;
+  }
+  
+  .market-ticker {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  
+  .header-actions {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Container padding */
+  .dashboard-content {
+    padding: 12px !important;
+  }
+  
+  /* Header adjustments */
+  .header {
+    padding: 12px !important;
+  }
+  
+  .logo-title {
+    font-size: 18px !important;
+  }
+  
+  .market-ticker-item {
+    padding: 8px 12px !important;
+    font-size: 12px !important;
+  }
+  
+  /* Toolbar */
+  .toolbar-btn {
+    padding: 8px 12px !important;
+    font-size: 12px !important;
+  }
+  
+  .stat-value {
+    font-size: 16px !important;
+  }
+  
+  /* Cards */
+  .glass-card {
+    padding: 12px !important;
+  }
+  
+  /* Stock Selector */
+  .stock-selector {
+    max-height: 300px !important;
+  }
+  
+  /* Charts */
+  .chart-container {
+    height: 300px !important;
+  }
+  
+  /* Panel tabs */
+  .panel-tabs {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  .panel-tab {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  
+  /* Selected stock banner */
+  .selected-stock-banner {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .selected-stock-price {
+    text-align: center !important;
+  }
+  
+  /* Watchlist */
+  .watchlist-item {
+    padding: 8px !important;
+  }
+  
+  /* News Feed */
+  .news-item {
+    padding: 12px !important;
+  }
+  
+  .news-headline {
+    font-size: 13px !important;
+  }
+  
+  /* Live prices */
+  .price-item {
+    padding: 8px !important;
+  }
+  
+  /* Modal adjustments */
+  .modal-overlay {
+    padding: 12px !important;
+  }
+  
+  .modal-content {
+    padding: 16px !important;
+    max-height: 95vh !important;
+  }
+  
+  /* Comparison modal */
+  .comparison-content {
+    grid-template-columns: 1fr !important;
+  }
+  
+  .comparison-sidebar {
+    max-height: 200px !important;
+  }
+  
+  /* Portfolio modal */
+  .portfolio-content {
+    grid-template-columns: 1fr !important;
+  }
+  
+  .portfolio-chart {
+    height: 200px !important;
+  }
+  
+  .holding-card {
+    grid-template-columns: 1fr !important;
+    gap: 8px !important;
+  }
+  
+  .holding-value,
+  .holding-allocation {
+    text-align: left !important;
+  }
+}
+
+@media (max-width: 480px) {
+  /* Extra small devices */
+  .dashboard-content {
+    padding: 8px !important;
+  }
+  
+  .logo-pro-badge {
+    display: none;
+  }
+  
+  .market-ticker {
+    display: none;
+  }
+  
+  .toolbar-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  
+  .stat {
+    text-align: center;
+    padding: 8px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 8px;
+  }
+  
+  .chart-container {
+    height: 250px !important;
+  }
+  
+  .timeframe-btns {
+    justify-content: center;
+  }
+  
+  .timeframe-btn {
+    padding: 6px 10px !important;
+    font-size: 11px !important;
+  }
+  
+  /* Summary cards */
+  .summary-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+  
+  .summary-value {
+    font-size: 16px !important;
+  }
+  
+  /* Stats grid in comparison */
+  .stats-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* Touch-friendly adjustments */
+@media (hover: none) and (pointer: coarse) {
+  .price-item,
+  .stock-option,
+  .watchlist-item,
+  .news-item {
+    min-height: 48px;
+  }
+  
+  button,
+  .btn,
+  .toggle-switch {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  
+  /* Larger touch targets */
+  .remove-btn,
+  .close-btn {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+/* Dark mode scrollbar for all browsers */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 217, 255, 0.3) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 217, 255, 0.3);
+  border-radius: 4px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(0, 217, 255, 0.5);
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Focus styles for accessibility */
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid #00d9ff;
+  outline-offset: 2px;
+}
+
+/* Animation preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Print styles */
+@media print {
+  .header,
+  .toolbar,
+  .watchlist,
+  .news-feed,
+  .modal-overlay {
+    display: none !important;
+  }
+  
+  .dashboard-grid {
+    display: block !important;
+  }
+  
+  .chart-container {
+    break-inside: avoid;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  :root {
+    --border-color: #ffffff;
+    --text-muted: #cccccc;
+  }
+  
+  .glass-card {
+    border-width: 2px !important;
+  }
+}
